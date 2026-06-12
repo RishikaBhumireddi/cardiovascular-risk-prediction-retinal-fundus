@@ -1,0 +1,25 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local archive/cache leftovers
+*.zip
+.pycache_check/
+
+# Virtual environments and editor noise
+.venv/
+venv/
+Thumbs.db
+
+# Large local dataset content
+data/processed/images/
+
+# Generated artifacts and run outputs
+artifacts/*
+!artifacts/bilatfusion_project_flowchart.svg
+
+# Runtime logs and process ids
+*.log
+*.err
+*.err.log
+*.pid

@@ -1,0 +1,138 @@
+<svg width="1800" height="1220" viewBox="0 0 1800 1220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1800" y2="1220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F9FC"/>
+      <stop offset="1" stop-color="#EEF7F5"/>
+    </linearGradient>
+    <linearGradient id="laneA" x1="80" y1="150" x2="860" y2="1040" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7E6"/>
+      <stop offset="1" stop-color="#FDEBD3"/>
+    </linearGradient>
+    <linearGradient id="laneB" x1="940" y1="150" x2="1720" y2="1040" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDF7F4"/>
+      <stop offset="1" stop-color="#DDF0EA"/>
+    </linearGradient>
+    <linearGradient id="titleChip" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFDFB5"/>
+      <stop offset="1" stop-color="#F6C8C8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#23403B" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto">
+      <path d="M0 0L16 8L0 16V0Z" fill="#3F645D"/>
+    </marker>
+    <style>
+      .title { font: 700 42px 'Segoe UI', Arial, sans-serif; fill: #183A35; }
+      .subtitle { font: 500 20px 'Segoe UI', Arial, sans-serif; fill: #4C6D67; }
+      .laneTitle { font: 700 28px 'Segoe UI', Arial, sans-serif; fill: #214842; }
+      .laneSub { font: 500 16px 'Segoe UI', Arial, sans-serif; fill: #56766F; }
+      .boxTitle { font: 700 22px 'Segoe UI', Arial, sans-serif; fill: #163732; }
+      .boxText { font: 500 16px 'Segoe UI', Arial, sans-serif; fill: #46655F; }
+      .metricText { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #19554B; }
+      .smallCaps { font: 700 15px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.5px; fill: #C86A58; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1220" rx="36" fill="url(#bg)"/>
+
+  <rect x="80" y="56" width="268" height="44" rx="22" fill="url(#titleChip)"/>
+  <text x="112" y="84" class="smallCaps">BILATERAL RETINA AI FLOW</text>
+  <text x="80" y="135" class="title">BilatFusion Project Architecture</text>
+  <text x="80" y="170" class="subtitle">Simple end-to-end flow from data preparation and transfer learning to live website prediction and explainable output.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="80" y="214" width="780" height="930" rx="34" fill="url(#laneA)"/>
+    <rect x="940" y="214" width="780" height="930" rx="34" fill="url(#laneB)"/>
+  </g>
+
+  <text x="120" y="272" class="laneTitle">A. Training and Model Development</text>
+  <text x="120" y="300" class="laneSub">This lane explains how the model is built, trained, validated, and saved for deployment.</text>
+
+  <text x="980" y="272" class="laneTitle">B. Live Website Prediction Flow</text>
+  <text x="980" y="300" class="laneSub">This lane explains what happens when a user uploads new fundus images on the web application.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="120" y="348" width="700" height="116" rx="26" fill="#FFFFFF"/>
+    <rect x="120" y="500" width="700" height="132" rx="26" fill="#FFFFFF"/>
+    <rect x="120" y="668" width="700" height="148" rx="26" fill="#FFFFFF"/>
+    <rect x="120" y="852" width="700" height="124" rx="26" fill="#FFFFFF"/>
+    <rect x="120" y="1012" width="700" height="96" rx="26" fill="#FFFFFF"/>
+
+    <rect x="980" y="348" width="700" height="100" rx="26" fill="#FFFFFF"/>
+    <rect x="980" y="484" width="700" height="126" rx="26" fill="#FFFFFF"/>
+    <rect x="980" y="646" width="700" height="142" rx="26" fill="#FFFFFF"/>
+    <rect x="980" y="824" width="700" height="120" rx="26" fill="#FFFFFF"/>
+    <rect x="980" y="980" width="700" height="128" rx="26" fill="#FFFFFF"/>
+  </g>
+
+  <circle cx="158" cy="382" r="18" fill="#F4D38E"/>
+  <text x="190" y="384" class="boxTitle">1. Dataset and patient pairing</text>
+  <text x="190" y="413" class="boxText">The project uses 2903 bilateral patient cases from the local China Fundus CIMT-derived dataset.</text>
+  <text x="190" y="438" class="boxText">Each record contains left image, right image, age, gender, and a cardiovascular-risk label.</text>
+
+  <circle cx="158" cy="534" r="18" fill="#F4D38E"/>
+  <text x="190" y="536" class="boxTitle">2. Image preprocessing and structure extraction</text>
+  <text x="190" y="565" class="boxText">Both eyes are masked, cropped to the retina, enhanced, resized to 300 x 300, and normalized.</text>
+  <text x="190" y="590" class="boxText">Engineered retinal features are also extracted: brightness, contrast, sharpness, coverage,</text>
+  <text x="190" y="615" class="boxText">vessel density, vessel strength, skeleton density, branch density, texture score, and optic-disc position.</text>
+
+  <circle cx="158" cy="702" r="18" fill="#F4D38E"/>
+  <text x="190" y="704" class="boxTitle">3. Transfer learning with bilateral late fusion</text>
+  <text x="190" y="733" class="boxText">A pretrained EfficientNet-B3 backbone encodes the left eye and right eye separately.</text>
+  <text x="190" y="758" class="boxText">The model then combines: left deep features, right deep features, left-right difference features,</text>
+  <text x="190" y="783" class="boxText">and the clinical branch containing age, gender, and numeric retinal structure features.</text>
+
+  <circle cx="158" cy="886" r="18" fill="#F4D38E"/>
+  <text x="190" y="888" class="boxTitle">4. Validation, early stopping, and model selection</text>
+  <text x="190" y="917" class="boxText">Training uses staged fine-tuning, validation monitoring, and checkpoint saving.</text>
+  <text x="190" y="942" class="boxText">The best validation checkpoint is selected before test evaluation and deployment.</text>
+
+  <circle cx="158" cy="1046" r="18" fill="#F4D38E"/>
+  <text x="190" y="1048" class="boxTitle">5. Final saved model and metrics</text>
+  <text x="190" y="1077" class="metricText">Finished model: 80.3% overall test accuracy, 86.1% ROC-AUC, and 93.1% high-confidence accuracy at 85% threshold.</text>
+
+  <circle cx="1018" cy="382" r="18" fill="#9AD7C7"/>
+  <text x="1050" y="384" class="boxTitle">1. User input on the website</text>
+  <text x="1050" y="413" class="boxText">The user uploads left retina, right retina, age, and gender through the frontend web form.</text>
+
+  <circle cx="1018" cy="518" r="18" fill="#9AD7C7"/>
+  <text x="1050" y="520" class="boxTitle">2. Flask backend processing</text>
+  <text x="1050" y="549" class="boxText">The backend validates input, auto-fills dataset metadata when available, preprocesses both images,</text>
+  <text x="1050" y="574" class="boxText">and computes the same retinal structure features used during training.</text>
+
+  <circle cx="1018" cy="680" r="18" fill="#9AD7C7"/>
+  <text x="1050" y="682" class="boxTitle">3. Bilateral inference with late fusion</text>
+  <text x="1050" y="711" class="boxText">The finished EfficientNet-B3 late-fusion model predicts one binary cardiovascular-risk probability.</text>
+  <text x="1050" y="736" class="boxText">That probability is mapped into Low, Medium, and High screening bands for easier interpretation.</text>
+  <text x="1050" y="761" class="boxText">Thresholds: Low &lt; 35%, Medium 35-64.9%, High &gt;= 65%.</text>
+
+  <circle cx="1018" cy="858" r="18" fill="#9AD7C7"/>
+  <text x="1050" y="860" class="boxTitle">4. Explainability and retinal feature views</text>
+  <text x="1050" y="889" class="boxText">The system generates Grad-CAM, optic-disc candidate view, vessel pattern map,</text>
+  <text x="1050" y="914" class="boxText">extracted vessel structure overlay, and texture map for both left and right eye.</text>
+
+  <circle cx="1018" cy="1014" r="18" fill="#9AD7C7"/>
+  <text x="1050" y="1016" class="boxTitle">5. Final report shown to the user</text>
+  <text x="1050" y="1045" class="boxText">The frontend displays the risk score, risk band, clinical interpretation, retinal explanation cards,</text>
+  <text x="1050" y="1070" class="boxText">diet plan, workout plan, and a downloadable PDF report.</text>
+
+  <path d="M470 464V500" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M470 632V668" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M470 816V852" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M470 976V1012" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <path d="M1330 448V484" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M1330 610V646" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M1330 788V824" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M1330 944V980" stroke="#3F645D" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <path d="M820 1060C900 1060 900 694 980 694" stroke="#C96D5B" stroke-width="6" stroke-dasharray="16 12" marker-end="url(#arrow)"/>
+  <text x="832" y="1028" class="metricText">Saved best model -> loaded by Flask backend for live prediction</text>
+
+  <rect x="1328" y="76" width="392" height="90" rx="24" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="1360" y="112" class="boxTitle">Key terms</text>
+  <text x="1360" y="137" class="boxText">Transfer learning: fine-tuning a pretrained model.</text>
+  <text x="1360" y="158" class="boxText">Late fusion: combine left, right, and clinical features after separate encoding.</text>
+
+</svg>

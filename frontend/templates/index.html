@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardiovascular Risk Prediction</title>
+    <link rel="stylesheet" href="/static/clean.css?v=feature-pairs-5">
+</head>
+<body>
+    <div class="marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Cardiovascular risk prediction</span>
+            <span>Cardiovascular risk prediction</span>
+            <span>Cardiovascular risk prediction</span>
+            <span>Cardiovascular risk prediction</span>
+            <span>Cardiovascular risk prediction</span>
+            <span>Cardiovascular risk prediction</span>
+        </div>
+    </div>
+
+    <main class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-mark">&#10023;</span>
+                <span class="brand-name">Cardio Zine</span>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Sections">
+                <a href="#predictor" class="sidebar-icon active" title="Input">
+                    <span class="sidebar-emoji">&#129658;</span>
+                    <small>Scan</small>
+                </a>
+                <a href="#result-box" class="sidebar-icon" title="Result">
+                    <span class="sidebar-emoji">&#128202;</span>
+                    <small>Report</small>
+                </a>
+                <a href="#focus-maps" class="sidebar-icon" title="Focus Maps">
+                    <span class="sidebar-emoji">&#128065;</span>
+                    <small>Focus</small>
+                </a>
+                <a href="#plans" class="sidebar-icon" title="Plan">
+                    <span class="sidebar-emoji">&#127822;</span>
+                    <small>Plan</small>
+                </a>
+                <button type="button" id="evaluation-toggle" class="sidebar-icon sidebar-trigger" title="Evaluation">
+                    <span class="sidebar-emoji">&#128200;</span>
+                    <small>Metrics</small>
+                </button>
+            </nav>
+
+            <div class="sidebar-note">
+                <span class="note-pin"></span>
+                <div class="sidebar-tech">
+                    <span class="tech-pill">Late fusion</span>
+                    <span class="tech-pill">EfficientNet-B3</span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="main-stage">
+            <header class="hero-card">
+                <div class="hero-copy">
+                    <h1>Cardiovascular Risk Prediction</h1>
+                </div>
+            </header>
+
+            <section class="workspace" id="predictor">
+                <form class="intake-card" id="risk-form">
+                    <div class="section-head">
+                        <span class="section-chip">Input board</span>
+                        <h2>Patient Scan</h2>
+                    </div>
+
+                    <div class="upload-grid">
+                        <label class="upload-card sky" for="left-image">
+                            <span class="upload-label">Left retina</span>
+                            <img id="left-preview" class="preview-img" alt="" hidden>
+                            <span class="upload-copy" id="left-upload-copy">Choose left image</span>
+                            <input type="file" id="left-image" name="left_image" accept="image/*">
+                        </label>
+
+                        <label class="upload-card sage" for="right-image">
+                            <span class="upload-label">Right retina</span>
+                            <img id="right-preview" class="preview-img" alt="" hidden>
+                            <span class="upload-copy" id="right-upload-copy">Choose right image</span>
+                            <input type="file" id="right-image" name="right_image" accept="image/*">
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Age</span>
+                            <input type="number" id="age" name="age" min="1" max="110" placeholder="Auto-filled after upload">
+                            <small class="field-hint" id="age-hint">Age appears automatically for dataset images.</small>
+                        </label>
+
+                        <label class="field">
+                            <span>Gender</span>
+                            <select id="gender" name="gender">
+                                <option value="" selected>Auto from dataset or choose</option>
+                                <option value="0">Female</option>
+                                <option value="1">Male</option>
+                                <option value="0.5">Non-binary / other</option>
+                                <option value="0.5">Prefer not to say</option>
+                            </select>
+                            <small class="field-hint" id="gender-hint">Dataset images auto-fill gender after upload. Other options use a neutral model value.</small>
+                        </label>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" id="reset-btn" class="ghost-btn">Reset</button>
+                        <button type="submit" id="predict-btn" class="primary-btn">
+                            <span class="btn-label">Analyze</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <section class="result-card">
+                    <div class="section-head">
+                        <span class="section-chip">Prediction board</span>
+                        <h2>Report</h2>
+                    </div>
+
+                    <div id="result-box" class="empty-state">
+                        <div class="empty-orb">&#9673;</div>
+                        <h4>Ready when you are</h4>
+                        <p>Upload the images and run the analysis.</p>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <div id="evaluation-drawer" class="evaluation-drawer" hidden aria-hidden="true">
+        <div id="evaluation-close" class="evaluation-drawer-backdrop" aria-hidden="true"></div>
+        <aside class="evaluation-panel" aria-labelledby="evaluation-title">
+            <button type="button" id="evaluation-close-button" class="drawer-close" aria-label="Close evaluation panel">&times;</button>
+            <section class="evaluation-card">
+                <div class="section-head">
+                    <span class="section-chip">Model evaluation</span>
+                    <h2 id="evaluation-title">Held-out test metrics</h2>
+                </div>
+
+                <div id="evaluation-box" class="evaluation-state">
+                    <div class="empty-orb">&#9673;</div>
+                    <h4>Ready when you are</h4>
+                    <p>Open this panel to load the saved evaluation metrics and plots.</p>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <script src="/static/script.js?v=feature-pairs-5"></script>
+</body>
+</html>
